@@ -1,0 +1,166 @@
+/* ===== ESTILOS GENERALES ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f6fa;
+    padding: 20px;
+    color: #2c2f4a;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* ===== CONTENEDOR ===== */
+
+.contenedor {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+/* ===== SECCIONES ===== */
+
+section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+section h2 {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+/* ===== PRODUCTOS ===== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.producto {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    animation: aparecer 0.4s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.producto:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.12);
+}
+
+.producto img {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.producto input {
+    width: 60px;
+    margin-bottom: 10px;
+    padding: 5px;
+    text-align: center;
+}
+
+.producto button {
+    width: 100%;
+    padding: 8px;
+    background-color: #2c2f4a;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.producto button:hover {
+    background-color: #4f5d75;
+}
+
+.producto button:active {
+    transform: scale(0.95);
+}
+
+/* ===== CARRITO ===== */
+
+#carrito-items {
+    list-style: none;
+}
+
+#carrito-items li {
+    display: grid;
+    grid-template-columns: 1fr 60px 80px 30px;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+    animation: aparecer 0.3s ease;
+}
+
+#carrito-items input {
+    width: 60px;
+    padding: 5px;
+    text-align: center;
+}
+
+#carrito-items button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+#carrito-items button:hover {
+    transform: scale(1.2);
+    color: red;
+}
+
+#subtotal {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: right;
+    animation: aparecer 0.3s ease;
+}
+
+/* ===== ANIMACION ===== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    #subtotal {
+        text-align: center;
+    }
+}
